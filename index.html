@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ezzEGE - подготовка к ЕГЭ по информатике</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Базовые стили и CSS-переменные */
+    :root {
+      --primary: #FF8C00;
+      --primary-dark: #E67E00;
+      --secondary: #6A5ACD;
+      --secondary-dark: #5B4BAB;
+      --dark: #2C2F33;
+      --darker: #23272A;
+      --light: #F5F5DC;
+      --lighter: #FFFDF0;
+      --text-dark: #333;
+      --text-light: #FFF;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    .dark-mode {
+      --primary: #FF9B30;
+      --primary-dark: #E68C20;
+      --secondary: #8479E0;
+      --secondary-dark: #756AC9;
+      --bg: var(--darker);
+      --bg-secondary: var(--dark);
+      --text: var(--text-light);
+      --text-secondary: #DDD;
+      --card-bg: var(--dark);
+      --card-border: #444;
+      --header-bg: rgba(35, 39, 42, 0.95);
+      --modal-bg: rgba(35, 39, 42, 0.98);
+    }
+
+    :root {
+      --bg: var(--light);
+      --bg-secondary: var(--lighter);
+      --text: var(--text-dark);
+      --text-secondary: #555;
+      --card-bg: var(--lighter);
+      --card-border: #D6C7B4;
+      --header-bg: rgba(245, 245, 220, 0.95);
+      --modal-bg: rgba(255, 253, 240, 0.98);
+    }
+
+    /* Общие стили */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: var(--transition);
+      min-height: 100vh;
+      padding-bottom: 80px;
+      background-image:
+              radial-gradient(circle at 10% 20%, rgba(255, 140, 0, 0.05) 0%, transparent 20%),
+              radial-gradient(circle at 90% 80%, rgba(106, 90, 205, 0.05) 0%, transparent 20%);
+    }
+
+    /* Шапка сайта */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 5%;
+      background: var(--header-bg);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      cursor: pointer;
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .logo:hover {
+      transform: rotate(5deg);
+    }
+
+    .logo-orange {
+      width: 50%;
+      height: 100%;
+      background: var(--primary);
+    }
+
+    .logo-black {
+      width: 50%;
+      height: 100%;
+      background: var(--dark);
+    }
+
+    .logo-text {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-buttons {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    /* Кнопки */
+    .btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Переключатель темы */
+    .theme-toggle {
+      width: 50px;
+      height: 26px;
+      background: var(--secondary);
+      border-radius: 13px;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 0 3px;
+      transition: var(--transition);
+    }
+
+    .theme-toggle::before {
+      content: '🌙';
+      position: absolute;
+      left: 5px;
+      font-size: 14px;
+      transition: var(--transition);
+    }
+
+    .theme-toggle::after {
+      content: '☀️';
+      position: absolute;
+      right: 5px;
+      font-size: 14px;
+      transition: var(--transition);
+    }
+
+    .toggle-thumb {
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+      position: absolute;
+      transition: var(--transition);
+      left: 3px;
+    }
+
+    .dark-mode .toggle-thumb {
+      left: calc(100% - 23px);
+    }
+
+    /* Основной контент */
+    .container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      color: var(--primary);
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto 30px;
+      color: var(--text-secondary);
+    }
+
+    /* Карточки */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border: 1px solid var(--card-border);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-header {
+      padding: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      text-align: center;
+    }
+
+    .card-body {
+      padding: 25px;
+    }
+
+    .card-title {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: var(--primary);
+    }
+
+    .card-text {
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    /* Модальные окна */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: var(--modal-bg);
+      width: 90%;
+      max-width: 800px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 15px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      position: relative;
+      transform: translateY(50px);
+      transition: var(--transition);
+      padding: 30px;
+      border: 1px solid var(--card-border);
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: translateY(0);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .close-modal:hover {
+      color: var(--primary);
+      transform: rotate(90deg);
+    }
+
+    .modal-title {
+      text-align: center;
+      margin-bottom: 25px;
+      color: var(--primary);
+      font-size: 1.8rem;
+    }
+
+    /* Страницы заданий */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Сетка теории */
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .theory-btn {
+      width: 100%;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+
+    .theory-btn:hover {
+      transform: translateY(-5px) rotate(5deg);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Поле ввода задачи */
+    .task-input {
+      width: 100%;
+      min-height: 200px;
+      padding: 20px;
+      border-radius: 10px;
+      border: 2px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      resize: vertical;
+      margin-bottom: 20px;
+      transition: var(--transition);
+    }
+
+    .task-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.2);
+    }
+
+    /* Кнопка назад */
+    .back-button {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 900;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Адаптивность */
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+      }
+
+      .nav-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .theory-grid {
+        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+      }
+    }
+
+    /* Специфические стили для светлой темы */
+    body:not(.dark-mode) {
+      background: linear-gradient(135deg, #f5f5dc 0%, #e6e6c9 100%);
+    }
+
+    /* Стили для контента теории */
+    .theory-content {
+      line-height: 1.8;
+    }
+
+    .theory-content h3 {
+      color: var(--primary);
+      margin: 25px 0 15px;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 8px;
+    }
+
+    .theory-content ul, .theory-content ol {
+      padding-left: 25px;
+      margin-bottom: 20px;
+    }
+
+    .theory-content li {
+      margin-bottom: 8px;
+    }
+
+    .theory-content code {
+      background: rgba(0, 0, 0, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+    }
+
+    .theory-content pre {
+      background: rgba(0, 0, 0, 0.05);
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 15px 0;
+    }
+
+    .theory-content pre code {
+      background: none;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+<!-- Шапка сайта -->
+<header class="header">
+  <div class="logo-container" onclick="goBackToMain()">
+    <div class="logo">
+      <div class="logo-orange"></div>
+      <div class="logo-black"></div>
+    </div>
+    <div class="logo-text">ezzEGE</div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn btn-primary" onclick="goToTaskSelection()">
+      <i class="fas fa-code"></i> Задачи с кодом
+    </button>
+    <button class="btn btn-secondary" onclick="openTheoryModal()">
+      <i class="fas fa-book"></i> Теория
+    </button>
+    <div class="theme-toggle" id="theme-toggle">
+      <div class="toggle-thumb"></div>
+    </div>
+  </div>
+</header>
+
+<!-- Главная страница -->
+<main class="container">
+  <section id="main-page" class="page active">
+    <div class="hero">
+      <h1>Привет! Этот сайт поможет тебе в подготовке к ЕГЭ по информатике</h1>
+      <p>Здесь ты найдешь теорию, практические задания и возможность получить помощь с решением задач. Начни прямо сейчас!</p>
+
+      <button class="btn btn-primary" onclick="goToTaskSelection()">
+        <i class="fas fa-play"></i> Начать решать задачи
+      </button>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-header">
+          <h2>Задачи с кодом</h2>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Практика программирования</h3>
+          <p class="card-text">Решайте задачи и вводите код для проверки. Получайте мгновенную обратную связь и объяснения.</p>
+          <button class="btn btn-outline" onclick="goToTaskSelection()">Перейти</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Теория</h2>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Все задания ЕГЭ</h3>
+          <p class="card-text">Подробная теория по всем заданиям из ЕГЭ по информатике. Объяснения, примеры и советы по решению.</p>
+          <button class="btn btn-outline" onclick="openTheoryModal()">Изучить</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Поддержка</h2>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Нужна помощь?</h3>
+          <p class="card-text">Если у вас есть вопросы или предложения, свяжитесь с нами. Мы всегда рады помочь!</p>
+          <button class="btn btn-outline" onclick="alert('Функция в разработке')">Связаться</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Страница выбора задач -->
+  <section id="task-selection-page" class="page">
+    <h2>Выберите задачу для решения</h2>
+    <p>Ниже представлены задания из ЕГЭ по информатике. Выберите номер задания, чтобы начать решать.</p>
+
+    <div class="theory-grid" style="margin-top: 30px;">
+      <!-- Будет заполнено через JavaScript -->
+    </div>
+  </section>
+
+  <!-- Страница ввода задачи -->
+  <section id="task-input-page" class="page">
+    <h2>Решаем задачу <span id="current-task-number"></span></h2>
+    <p>Введите условие вашей задачи в поле ниже и нажмите "Решить".</p>
+
+    <textarea class="task-input" placeholder="Введите условие задачи здесь..."></textarea>
+
+    <button class="btn btn-primary" onclick="solveTask()">
+      <i class="fas fa-calculator"></i> Решить
+    </button>
+  </section>
+
+  <!-- Страница теории -->
+  <section id="theory-page" class="page">
+    <!-- Будет заполнено через JavaScript -->
+  </section>
+</main>
+
+<!-- Кнопка назад -->
+<button class="btn btn-primary back-button" id="global-back-button" onclick="handleBackNavigation()">
+  <i class="fas fa-arrow-left"></i> Назад
+</button>
+
+<!-- Модальное окно теории -->
+<div class="modal-overlay" id="theory-modal">
+  <div class="modal-content">
+    <button class="close-modal" onclick="closeTheoryModal()">&times;</button>
+    <h2 class="modal-title">Выберите задание для изучения теории</h2>
+    <p style="text-align: center; margin-bottom: 20px;">Теория и примеры решения для каждого задания ЕГЭ по информатике</p>
+
+    <div class="theory-grid" id="theory-grid">
+      <!-- Будет заполнено через JavaScript -->
+    </div>
+  </div>
+</div>
+
+<script>
+  // Элементы DOM
+  const themeToggle = document.getElementById('theme-toggle');
+  const body = document.body;
+  const globalBackButton = document.getElementById('global-back-button');
+  const theoryModal = document.getElementById('theory-modal');
+  const theoryGrid = document.getElementById('theory-grid');
+  const theoryPage = document.getElementById('theory-page');
+  const taskSelectionGrid = document.querySelector('#task-selection-page .theory-grid');
+  const currentTaskNumber = document.getElementById('current-task-number');
+
+  // Состояние приложения
+  let currentPage = 'main-page';
+  let currentTheoryPage = null;
+  let currentTask = null;
+
+  // Инициализация страницы
+  document.addEventListener('DOMContentLoaded', function() {
+    // Загрузка темы
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      body.classList.add('dark-mode');
+    }
+
+    // Создание кнопок для теории
+    createTheoryButtons();
+
+    // Создание кнопок для выбора задач
+    createTaskButtons();
+
+    // Инициализация видимости кнопки "Назад"
+    updateBackButtonVisibility();
+  });
+
+  // Создание кнопок для теории
+  function createTheoryButtons() {
+    for (let i = 1; i <= 27; i++) {
+      const button = document.createElement('button');
+      button.className = 'theory-btn';
+      button.textContent = i;
+      button.onclick = () => openTheoryPage(i);
+      theoryGrid.appendChild(button);
+    }
+  }
+
+  // Создание кнопок для выбора задач
+  function createTaskButtons() {
+    // Очищаем сетку
+    taskSelectionGrid.innerHTML = '';
+
+    // Создаем кнопки для заданий 1-27
+    for (let i = 1; i <= 27; i++) {
+      const button = document.createElement('button');
+      button.className = 'theory-btn';
+      button.textContent = i;
+      button.onclick = () => openTaskInput(i);
+      taskSelectionGrid.appendChild(button);
+    }
+  }
+
+  // Переключение темы
+  themeToggle.addEventListener('click', () => {
+    body.classList.toggle('dark-mode');
+    localStorage.setItem('theme', body.classList.contains('dark-mode') ? 'dark' : 'light');
+  });
+
+  // Навигация
+  function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(page => {
+      page.classList.remove('active');
+    });
+    document.getElementById(pageId).classList.add('active');
+    currentPage = pageId;
+    updateBackButtonVisibility();
+  }
+
+  function updateBackButtonVisibility() {
+    globalBackButton.style.display = currentPage === 'main-page' ? 'none' : 'block';
+  }
+
+  function handleBackNavigation() {
+    switch(currentPage) {
+      case 'task-selection-page':
+        goBackToMain();
+        break;
+      case 'task-input-page':
+        showPage('task-selection-page');
+        break;
+      case 'theory-page':
+        if (currentTheoryPage) {
+          openTheoryModal();
+        } else {
+          goBackToMain();
+        }
+        break;
+      default:
+        goBackToMain();
+    }
+  }
+
+  function goBackToMain() {
+    showPage('main-page');
+    currentTheoryPage = null;
+    currentTask = null;
+  }
+
+  function goToTaskSelection() {
+    showPage('task-selection-page');
+  }
+
+  function openTaskInput(taskNumber) {
+    currentTask = taskNumber;
+    currentTaskNumber.textContent = taskNumber;
+    showPage('task-input-page');
+  }
+
+  function solveTask() {
+    alert(`Решение для задачи ${currentTask} в разработке!`);
+    // Здесь будет логика решения задачи
+  }
+
+  // Теория
+  function openTheoryModal() {
+    theoryModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeTheoryModal() {
+    theoryModal.classList.remove('active');
+    document.body.style.overflow = 'auto';
+  }
+
+  function openTheoryPage(taskNumber) {
+    currentTheoryPage = taskNumber;
+    closeTheoryModal();
+    showPage('theory-page');
+
+    // Заголовок страницы
+    theoryPage.innerHTML = `
+        <h2>Теория для задания ${taskNumber}</h2>
+        <div class="theory-content">
+          ${getTheoryContent(taskNumber)}
+        </div>
+        <div style="text-align: center; margin-top: 30px;">
+          <button class="btn btn-primary" onclick="openTheoryModal()">
+            <i class="fas fa-arrow-left"></i> Назад к выбору заданий
+          </button>
+        </div>
+      `;
+  }
+
+  function getTheoryContent(taskNumber) {
+    // В реальном приложении здесь будет загрузка контента из базы данных или файлов
+    const theoryContents = {
+      1: `
+          <h3>Задание 1: Поиск информации в тексте</h3>
+          <p>Это задание проверяет умение анализировать текстовую информацию и выделять нужные данные.</p>
+
+          <h3>Советы по решению:</h3>
+          <ul>
+            <li>Внимательно читайте условие задачи</li>
+            <li>Выделите ключевые слова и числа</li>
+            <li>Исключайте нерелевантную информацию</li>
+            <li>Проверяйте единицы измерения</li>
+          </ul>
+
+          <h3>Пример решения:</h3>
+          <p>В тексте описывается передача данных со скоростью 128 000 бит/сек. Найдите скорость в Кбайт/сек.</p>
+          <p><strong>Решение:</strong> 128000 / 8 / 1024 = 15,625 Кбайт/сек</p>
+        `,
+      2: `
+          <h3>Задание 2: Таблицы истинности</h3>
+          <p>В этом задании нужно уметь работать с логическими выражениями и строить таблицы истинности.</p>
+
+          <h3>Основные логические операции:</h3>
+          <ul>
+            <li><strong>Конъюнкция (И, ∧)</strong>: истинно только когда оба истинны</li>
+            <li><strong>Дизъюнкция (ИЛИ, ∨)</strong>: ложно только когда оба ложны</li>
+            <li><strong>Отрицание (НЕ, ¬)</strong>: меняет значение на противоположное</li>
+            <li><strong>Импликация (→)</strong>: ложно только когда из истины следует ложь</li>
+            <li><strong>Эквивалентность (≡)</strong>: истинно когда оба значения одинаковы</li>
+          </ul>
+
+          <h3>Советы по решению:</h3>
+          <ul>
+            <li>Начните с заполнения всех возможных комбинаций входных переменных</li>
+            <li>Вычисляйте выражения поэтапно</li>
+            <li>Упрощайте выражения с помощью законов логики</li>
+          </ul>
+        `,
+      19: `
+          <h3>Задание 19: Анализ алгоритмов</h3>
+          <p>Это задание посвящено анализу работы алгоритмов, часто связанных с обработкой чисел.</p>
+
+          <h3>Типичные подходы:</h3>
+          <ul>
+            <li>Использование циклов для перебора значений</li>
+            <li>Применение условий для фильтрации</li>
+            <li>Работа с остатками от деления и разрядами чисел</li>
+            <li>Анализ эффективности алгоритмов</li>
+          </ul>
+
+          <h3>Пример задачи:</h3>
+          <p>Алгоритм получает на вход натуральное число N и находит сумму его делителей. Напишите программу, которая реализует этот алгоритм.</p>
+
+          <h3>Решение на Python:</h3>
+          <pre>
+<code>def sum_of_divisors(n):
+    total = 0
+    for i in range(1, n + 1):
+        if n % i == 0:
+            total += i
+    return total
+
+number = int(input("Введите число: "))
+print("Сумма делителей:", sum_of_divisors(number))</code>
+          </pre>
+        `,
+      // Добавьте содержание для других заданий...
+    };
+
+    return theoryContents[taskNumber] || `
+        <p>Теория для задания ${taskNumber} находится в разработке. Следите за обновлениями!</p>
+        <p>А пока вы можете изучить теорию для других заданий или перейти к практике.</p>
+      `;
+  }
+
+  // Закрытие модального окна при клике вне его области
+  theoryModal.addEventListener('click', function(e) {
+    if (e.target === theoryModal) {
+      closeTheoryModal();
+    }
+  });
+</script>
+</body>
+</html>
